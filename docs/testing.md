@@ -10,6 +10,8 @@ Playwright cobre o fluxo cálculo → resposta simulada da API → histórico at
 
 ## Comandos
 
+Vitest 4 e jsdom 31 exigem Node.js `^22.22.2`, `^24.15.0` ou `>=26`; o ambiente validado nesta auditoria usa Node.js 24.21.0.
+
 ```powershell
 npm install
 npm run lint
