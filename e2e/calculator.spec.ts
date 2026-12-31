@@ -119,6 +119,14 @@ test('calculator fits a narrow viewport without horizontal or vertical scrolling
 });
 
 test('brand is Sezzle and the full calculator fits standard desktop and mobile heights', async ({ page }) => {
+  const historyItems = Array.from({ length: 12 }, (_, index) => ({
+    id: index + 1,
+    operation: 'add',
+    operands: [index, 2],
+    result: index + 2,
+    createdAt: '2026-12-31T12:00:00Z',
+  }));
+
   await page.route('**/health/ready', async (route) => route.fulfill({ status: 200, json: { status: 'ok' } }));
   await page.route('**/api/v1/calculations**', async (route) => {
     if (route.request().method() === 'POST') {
@@ -130,12 +138,13 @@ test('brand is Sezzle and the full calculator fits standard desktop and mobile h
     }
     await route.fulfill({
       status: 200,
-      json: { items: [], pagination: { limit: 20, offset: 0, total: 0 } },
+      json: { items: historyItems, pagination: { limit: 20, offset: 0, total: historyItems.length } },
     });
   });
 
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'Sezzle, ir para calculadora' })).toBeVisible();
+  const calculatorBrandX = await page.getByRole('link', { name: 'Sezzle, ir para calculadora' }).evaluate((brand) => brand.getBoundingClientRect().left);
 
   const headerLayout = await page.getByRole('banner').evaluate((header) => {
     const brand = header.querySelector('a');
@@ -155,6 +164,15 @@ test('brand is Sezzle and the full calculator fits standard desktop and mobile h
   const calculatorIndicatorX = await indicator.evaluate((element) => element.getBoundingClientRect().x);
   await page.getByRole('link', { name: 'Histórico' }).click();
   await expect(page.getByRole('link', { name: 'Histórico' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('heading', { name: 'Histórico' })).toBeVisible();
+  const historyLayout = await page.evaluate(() => ({
+    hasVerticalOverflow: document.documentElement.scrollHeight > document.documentElement.clientHeight,
+    brandX: document.querySelector('header a')?.getBoundingClientRect().left ?? Infinity,
+    scrollbarGutter: getComputedStyle(document.documentElement).scrollbarGutter,
+  }));
+  expect(historyLayout.hasVerticalOverflow, 'history content should produce a vertical scrollbar').toBe(true);
+  expect(historyLayout.scrollbarGutter, 'layout should reserve scrollbar space on every route').toBe('stable');
+  expect(Math.abs(historyLayout.brandX - calculatorBrandX), 'brand should stay aligned when the route changes').toBeLessThan(1);
   await expect.poll(() => indicator.evaluate((element) => element.getBoundingClientRect().x)).toBeGreaterThan(calculatorIndicatorX + 50);
   await page.getByRole('link', { name: 'Calculadora', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Calculadora', exact: true })).toHaveAttribute('aria-current', 'page');
