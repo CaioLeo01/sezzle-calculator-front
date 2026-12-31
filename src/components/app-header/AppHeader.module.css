@@ -1,0 +1,127 @@
+.header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 1240px;
+  padding: 12px 32px;
+  width: 100%;
+}
+
+.brand {
+  align-items: center;
+  color: var(--color-on-surface);
+  display: inline-flex;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  gap: 10px;
+  letter-spacing: -0.04em;
+}
+
+.brandMark {
+  align-items: center;
+  background: var(--color-primary);
+  border-radius: 12px;
+  color: var(--color-on-primary);
+  display: inline-flex;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  height: 34px;
+  justify-content: center;
+  line-height: 1;
+  padding-bottom: 2px;
+  width: 34px;
+}
+
+.navigation {
+  align-items: center;
+  background: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant-soft);
+  border-radius: var(--radius-pill);
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--space-1);
+  padding: 4px;
+  position: relative;
+}
+
+.indicator {
+  background: var(--color-surface-lowest);
+  border-radius: var(--radius-pill);
+  bottom: 4px;
+  box-shadow: 0 1px 3px var(--color-shadow-soft);
+  left: 4px;
+  pointer-events: none;
+  position: absolute;
+  top: 4px;
+  transition: transform var(--motion-segment);
+  width: calc((100% - 12px) / 2);
+  z-index: 0;
+}
+
+.indicatorHistory {
+  transform: translateX(calc(100% + var(--space-1)));
+}
+
+.navLink {
+  align-items: center;
+  border-radius: var(--radius-pill);
+  color: var(--color-on-surface-variant);
+  display: inline-flex;
+  flex: 1 1 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  gap: 7px;
+  justify-content: center;
+  min-height: 38px;
+  min-width: 0;
+  padding: 0 14px;
+  position: relative;
+  transition: background-color var(--motion-key), color var(--motion-key);
+  z-index: 1;
+}
+
+.navLink:hover {
+  color: var(--color-on-surface);
+}
+
+.navLink:focus-visible {
+  outline: 3px solid var(--color-primary-focus);
+  outline-offset: 2px;
+}
+
+.active {
+  background: transparent;
+  color: var(--color-primary);
+}
+
+@media (max-width: 520px) {
+  .header {
+    padding: 10px 20px 10px 12px;
+  }
+
+  .brand {
+    font-size: 1rem;
+    gap: 6px;
+  }
+
+  .brandMark {
+    border-radius: 10px;
+    font-size: 1.15rem;
+    height: 30px;
+    width: 30px;
+  }
+
+  .navLink {
+    font-size: 0.72rem;
+    gap: 5px;
+    padding: 0 8px;
+  }
+}
+
+@media (max-height: 700px) {
+  .header {
+    padding-block: 8px;
+  }
+}

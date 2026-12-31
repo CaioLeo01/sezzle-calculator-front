@@ -1,0 +1,50 @@
+.text {
+  margin: 0;
+}
+
+.display {
+  color: var(--color-on-surface);
+  font-family: var(--font-mono);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.headline {
+  color: var(--color-on-surface);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.title {
+  color: var(--color-on-surface);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.body {
+  color: var(--color-on-surface-variant);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.label {
+  color: var(--color-on-surface-variant);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  line-height: 1.4;
+}
+
+.mono {
+  color: var(--color-on-surface);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
