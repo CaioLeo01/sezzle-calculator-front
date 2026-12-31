@@ -6,7 +6,9 @@ Este documento reúne os prompts que definiram o frontend e sua integração. O 
 
 > Crie o frontend em React, TypeScript e Vite para consumir a API Go da calculadora. Organize o acesso a dados com TanStack Query e separe services, composição e componentes de UI. Mantenha responsabilidades claras e código legível.
 
-> Use como referência o Design System que vou prototipar no Stitch. Reutilize os componentes do DS e os componentes já existentes; só crie um componente novo quando eu aprovar. Não use CSS inline. Registre essas regras no `AGENTS.md` do frontend.
+> Ao iniciar o frontend, utilize minha conexão MCP do Stitch e acesse o Design System e as telas que prototipei neste projeto: [Stitch — Sezzle Calculator](https://stitch.google.com/projects/7221592357296259998?node-id=node_14559060660576731971). Desenvolva os componentes e o Design System no projeto de acordo com essa referência.
+
+> Reutilize os componentes do DS e os componentes já existentes; só crie um componente novo quando eu aprovar. Não use CSS inline. Registre essas regras no `AGENTS.md` do frontend.
 
 > Mantenha as instruções do frontend no `AGENTS.md` próprio do repositório. Guarde planos em `.codex/PRPs/plans` e os outros documentos em `docs/`.
 
