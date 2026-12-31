@@ -1,6 +1,6 @@
 # Sezzle Calculator — Frontend
 
-Frontend React + TypeScript + Vite da calculadora Ábaco. Usa TanStack Query para estado remoto, services para HTTP e o Design System consultado no Stitch.
+Frontend React + TypeScript + Vite da calculadora Sezzle. Usa TanStack Query para estado remoto, services para HTTP e o Design System consultado no Stitch.
 
 ## Início rápido
 
@@ -13,7 +13,7 @@ O arquivo `.env` versionado seleciona o profile e declara as chaves sem valores.
 ## Documentação
 
 - [Arquitetura e fluxos](docs/architecture.md)
-- [Design System Ábaco](docs/design-system.md)
+- [Design System Sezzle](docs/design-system.md)
 - [Referências Stitch](docs/stitch-reference.md)
 - [Contrato consumido e estados da API](docs/api-contract.md)
 - [Testes e validação](docs/testing.md)

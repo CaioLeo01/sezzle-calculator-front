@@ -2,7 +2,7 @@
 
 ## Resumo
 
-Implementar o frontend em React, TypeScript e Vite com TanStack Query, services e composição seguindo o projeto Stitch Ábaco. O projeto Stitch já contém Design System, calculadora e histórico; usar essas telas como especificação visual e implementar os componentes no repositório sem CSS inline.
+Implementar o frontend em React, TypeScript e Vite com TanStack Query, services e composição seguindo o projeto Stitch Sezzle. O projeto Stitch já contém Design System, calculadora e histórico; usar essas telas como especificação visual e implementar os componentes no repositório sem CSS inline.
 
 Este plano pertence ao repositório sezzle-calculator-front e fica em .codex/PRPs/plans. O plano foi aprovado e a implementação está autorizada.
 
@@ -22,7 +22,7 @@ Como pessoa usuária da calculadora, quero executar operações e consultar o hi
 
 - React + TypeScript + Vite e TanStack Query.
 - Services separam HTTP da UI; queries/mutations mantêm estado remoto e invalidam histórico após cálculo.
-- Usar a fonte visual Stitch do projeto 7221592357296259998: Design System Ábaco, tela Calculadora e tela Histórico.
+- Usar a fonte visual Stitch do projeto 7221592357296259998: Design System Sezzle, tela Calculadora e tela Histórico.
 - Implementar componentes e tokens necessários para as telas Stitch aprovadas.
 - Nunca usar CSS inline: nenhum atributo style nem prop style; manter estilos em folhas externas/CSS Modules e tokens.
 - O backend Go é a única fonte de cálculo.
@@ -33,9 +33,9 @@ Como pessoa usuária da calculadora, quero executar operações e consultar o hi
 ## Fonte visual Stitch e dependência da API
 
 Projeto Stitch 7221592357296259998: “Calculadora Moderna Minimalista”.
-- Design System “Ábaco — Design System”: node node_14559060660576731971.
-- Tela “Calculadora — Ábaco”: node node_10264017277929576446.
-- Tela “Histórico — Ábaco”: node node_12417763300308694454.
+- Design System “Sezzle — Design System”: node node_14559060660576731971.
+- Tela “Calculadora — Sezzle”: node node_10264017277929576446.
+- Tela “Histórico — Sezzle”: node node_12417763300308694454.
 
 Usar o MCP Stitch para recuperar tokens, componentes e HTML dessas referências. Traduzir Tailwind/export para componentes React e estilos CSS externos; não usar CDN Tailwind ou CSS inline. Centralizar os tokens do projeto em CSS e documentar inventário/decisões em docs/design-system.md. Organizar os demais documentos em docs/ e manter apenas este PRP em .codex/PRPs/plans.
 
@@ -53,7 +53,7 @@ Valores de operation: add, subtract, multiply, divide, power, sqrt e percentage.
 
 - **Services:** encapsulam fetch, URL base, serialização, DTOs, erros e cancelamento via AbortSignal; sem lógica aritmética.
 - **Queries/mutations:** hooks TanStack Query; history e item por id como queries; cálculo como mutation; invalidar histórico no sucesso.
-- **Composição:** features de calculadora e histórico compõem os componentes React do DS Ábaco.
+- **Composição:** features de calculadora e histórico compõem os componentes React do DS Sezzle.
 - **Design tokens:** paleta, tipografia, escala, shapes e motion em CSS variables semânticas, com tema light/dark da referência.
 - **Componentes:** Button, Card, Toggle, Typography e peças de calculadora/histórico necessárias, acessíveis e com variantes/estados descritos no DS.
 - **Provider:** QueryClientProvider na raiz.
@@ -90,7 +90,7 @@ Proibido CSS inline em qualquer componente: não usar atributo HTML style nem Re
 - src/queries/calculation.queries.ts e history.queries.ts — queries e mutation TanStack.
 - src/features/calculator/ — composição estrutural do fluxo de cálculo.
 - src/features/history/ — composição estrutural de histórico e paginação.
-- src/components/ — componentes React reutilizáveis do DS Ábaco aprovado, com estilos em CSS Modules/arquivos externos.
+- src/components/ — componentes React reutilizáveis do DS Sezzle aprovado, com estilos em CSS Modules/arquivos externos.
 - src/types/ — DTOs da API.
 - src/test/ — setup e utilitários de testes.
 - .env versionado, .gitignore, AGENTS.md, README.md, package.json e configurações Vite/TypeScript/Vitest.
@@ -135,6 +135,7 @@ O AGENTS.md da API deve declarar que só o plano fica em .codex/PRPs/plans e os 
 - **Ambiente:** profile selecionado, variáveis vazias no .env base, valores do .env.<profile>, precedência de process.env e base URL inválida.
 - **Integração/E2E:** fluxo cálculo → resposta da API → histórico atualizado; navegação entre telas calculadora/histórico e falha/readiness da API.
 - **Qualidade visual:** verificar ambas as telas Stitch com viewport desktop e responsivo; confirmar ausência de atributos/props de CSS inline.
+- **Responsividade:** a calculadora e seu teclado ficam inteiros no viewport sem rolagem vertical em telas desktop e mobile comuns.
 ## Comandos de validação previstos
 
 - npm ci.
@@ -155,7 +156,8 @@ Node/npm estão disponíveis via Volta para executar os comandos. Nenhum teste f
 - O front usa o contrato da API Go e apresenta resultado e histórico sem calcular localmente.
 - .env versionado declara as chaves sem valores de profile; os perfis locais fornecem os valores e não há .env.example.
 - O .gitignore usa regras do frontend e ignora arquivos .env.* de profile, node_modules e artefatos de build; o .env base permanece rastreável.
-- As telas Calculator/History seguem os protótipos Stitch e usam o DS Ábaco implementado no projeto.
+- As telas Calculator/History seguem os protótipos Stitch e usam o DS Sezzle implementado no projeto.
+- A tela de calculadora exibe todos os controles e o teclado sem rolagem vertical em viewports desktop/mobile padrão.
 - Componentes do DS e das telas Stitch estão autorizados; CSS inline nunca é usado.
 - Há testes unitários de services, queries, mutation e composição.
 - README aponta para docs/; AGENTS.md documenta setup, ambiente, Design System e proibição de CSS inline.

@@ -1,4 +1,4 @@
-# Design System Ábaco
+# Design System Sezzle
 
 ## Fonte
 

@@ -1,4 +1,4 @@
-# AGENTS.md — Frontend Ábaco
+# AGENTS.md — Frontend Sezzle
 
 ## Escopo e organização
 
@@ -12,7 +12,7 @@
 - Encapsule HTTP, DTOs, erros e cancelamento em `src/services/`.
 - Use TanStack Query para estado remoto, queries, mutations, cache, paginação e invalidação.
 - Componha telas e fluxos em `src/features/`; mantenha as responsabilidades separadas.
-- Reutilize os componentes aprovados do Design System Ábaco. Crie um componente de Design System novo somente depois de aprovação explícita do usuário.
+- Reutilize os componentes aprovados do Design System Sezzle. Crie um componente de Design System novo somente depois de aprovação explícita do usuário.
 - Siga o projeto Stitch `7221592357296259998` para os tokens e telas de Calculadora e Histórico.
 
 ## Estilos
@@ -20,6 +20,7 @@
 - CSS inline é proibido. Não use atributo HTML `style`, prop React `style={{...}}` ou qualquer outra forma de CSS inline.
 - Use CSS Modules ou arquivos CSS externos e consuma os tokens semânticos de `src/styles/tokens.css`.
 - Não carregue Tailwind por CDN. Preserve estados de foco visíveis, responsividade e `prefers-reduced-motion`.
+- Mantenha a calculadora inteira visível em viewports desktop e mobile comuns, sem rolagem vertical para alcançar o teclado. Ajuste o espaçamento para alturas menores sem esconder controles.
 
 ## Configuração
 
