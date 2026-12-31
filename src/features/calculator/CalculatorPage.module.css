@@ -3,7 +3,8 @@
   flex-direction: column;
   height: 100%;
   margin: 0 auto;
-  max-width: 1050px;
+  max-width: 400px;
+  width: 100%;
 }
 
 .intro {
@@ -44,12 +45,11 @@
 }
 
 .contentGrid {
-  align-items: stretch;
   display: grid;
   flex: 1;
-  gap: 16px;
-  grid-template-columns: minmax(0, 1fr) 250px;
+  grid-template-columns: minmax(0, 1fr);
   min-height: 0;
+  width: 100%;
 }
 
 .calculatorCard {
@@ -60,8 +60,6 @@
 }
 
 .displayHeader,
-.recentHeader,
-.recentTitle,
 .modeRow,
 .modeLabel {
   align-items: center;
@@ -138,15 +136,12 @@
   gap: 9px;
 }
 
-.operationRow,
 .advancedRow {
   display: grid;
   gap: 6px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-bottom: 7px;
 }
 
-.operationRow button,
 .advancedRow button {
   min-height: 38px;
   min-width: 0;
@@ -164,7 +159,7 @@
 .keypad {
   display: grid;
   gap: 6px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .keypad button {
@@ -172,130 +167,13 @@
   padding-block: 5px;
 }
 
+.zero {
+  grid-column: span 2;
+}
+
 .equals {
-  grid-column: span 3;
+  grid-column: span 1;
   min-height: 40px;
-}
-
-.recentPanel {
-  background: var(--color-surface-low);
-  border: 1px solid var(--color-outline-variant-soft);
-  border-radius: var(--radius-xl);
-  padding: 16px;
-}
-
-.recentHeader {
-  gap: 10px;
-  margin-bottom: 10px;
-}
-
-.recentTitle {
-  color: var(--color-primary);
-  gap: 8px;
-}
-
-.viewAll {
-  align-items: center;
-  color: var(--color-secondary);
-  display: inline-flex;
-  font-size: 0.75rem;
-  font-weight: 600;
-  gap: 3px;
-  white-space: nowrap;
-}
-
-.viewAll:focus-visible,
-.recentItem:focus-visible {
-  border-radius: var(--radius-sm);
-  outline: 3px solid var(--color-primary-focus);
-  outline-offset: 2px;
-}
-
-.muted {
-  color: var(--color-on-surface-variant);
-  font-size: 0.8rem;
-  line-height: 1.5;
-}
-
-.recentList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.recentList li + li {
-  border-top: 1px solid var(--color-outline-variant-soft);
-}
-
-.recentItem {
-  align-items: center;
-  display: flex;
-  gap: 10px;
-  justify-content: space-between;
-  padding: 9px 0;
-}
-
-.recentItem > span:first-child {
-  min-width: 0;
-}
-
-.recentExpression,
-.recentOperation {
-  display: block;
-}
-
-.recentExpression,
-.recentResult {
-  color: var(--color-on-surface);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
-
-.recentResult {
-  color: var(--color-primary);
-  font-weight: 600;
-  text-align: right;
-}
-
-.recentOperation {
-  color: var(--color-on-surface-variant);
-  font-size: 0.7rem;
-  margin-top: 5px;
-}
-
-.keyboardHint {
-  border-top: 1px solid var(--color-outline-variant-soft);
-  margin-top: 10px;
-  padding-top: 10px;
-}
-
-.keyboardHint p {
-  color: var(--color-on-surface-variant);
-  font-size: 0.73rem;
-  line-height: 1.6;
-  margin: 6px 0 0;
-}
-
-.keyboardHint kbd {
-  background: var(--color-surface-lowest);
-  border: 1px solid var(--color-outline-variant);
-  border-radius: 5px;
-  color: var(--color-on-surface);
-  font-family: var(--font-body);
-  margin-right: 3px;
-  padding: 2px 5px;
-}
-
-@media (max-width: 900px) {
-  .contentGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .recentPanel {
-    display: none;
-  }
 }
 
 @media (max-width: 520px) {
@@ -330,7 +208,6 @@
     gap: 6px;
   }
 
-  .operationRow,
   .advancedRow,
   .keypad {
     gap: 5px;
@@ -341,9 +218,6 @@
     padding: 4px 7px;
   }
 
-  .keyboardHint {
-    display: none;
-  }
 }
 
 @media (max-height: 760px) {
@@ -368,12 +242,10 @@
     margin: 7px 0 5px;
   }
 
-  .operationRow,
   .advancedRow {
     margin-bottom: 5px;
   }
 
-  .operationRow button,
   .advancedRow button,
   .keypad button {
     min-height: 36px;
@@ -386,6 +258,14 @@
 }
 
 @media (max-height: 700px) {
+  .calculatorCard {
+    padding: 8px;
+  }
+
+  .intro {
+    margin-bottom: 2px;
+  }
+
   .modeRow > div > p + p {
     display: none;
   }
@@ -404,7 +284,6 @@
     min-height: 60px;
   }
 
-  .operationRow button,
   .advancedRow button,
   .keypad button {
     min-height: 34px;

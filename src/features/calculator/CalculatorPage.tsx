@@ -1,16 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowUpRight, Clock3, Delete, Equal, RotateCcw } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Delete, Equal, RotateCcw } from 'lucide-react';
 import { Button } from '../../components/button/Button';
 import { Card } from '../../components/card/Card';
 import { Toggle } from '../../components/toggle/Toggle';
 import { Typography } from '../../components/typography/Typography';
-import { useCalculateMutation, useHealthQuery, useHistoryQuery } from '../../queries/calculation.queries';
+import { useCalculateMutation, useHealthQuery } from '../../queries/calculation.queries';
 import { formatExpression, formatNumber, operationLabels, operationSymbols } from '../../types/calculation';
 import type { Operation } from '../../types/calculation';
 import classes from './CalculatorPage.module.css';
 
-const basicOperations: Operation[] = ['add', 'subtract', 'multiply', 'divide'];
 const advancedOperations: Operation[] = ['power', 'sqrt', 'percentage'];
 const operationButtonText: Record<Operation, string> = {
   add: '+',
@@ -48,7 +46,6 @@ export function CalculatorPage() {
   const [formError, setFormError] = useState<string | null>(null);
   const [resultLabel, setResultLabel] = useState<string | null>(null);
   const mutation = useCalculateMutation();
-  const history = useHistoryQuery({ limit: 3, offset: 0 });
   const apiHealth = useHealthQuery('ready');
   const result = mutation.data;
 
@@ -189,6 +186,18 @@ export function CalculatorPage() {
         ? `√(${visibleInput(firstOperand)})`
         : `${visibleInput(firstOperand)} ${operationSymbols[operation]} ${visibleInput(currentInput) || '…'}`
       : visibleInput(currentInput) || 'Digite um número';
+  const renderOperation = (item: Operation) => (
+    <Button
+      aria-label={operationLabels[item]}
+      aria-pressed={operation === item}
+      className={operation === item ? classes.selectedOperator : ''}
+      key={item}
+      onClick={() => selectOperation(item)}
+      variant="secondary"
+    >
+      {operationButtonText[item]}
+    </Button>
+  );
 
   return (
     <div className={classes.page}>
@@ -234,21 +243,6 @@ export function CalculatorPage() {
             </div>
           </div>
 
-          <div aria-label="Operações aritméticas" className={classes.operationRow}>
-            {basicOperations.map((item) => (
-              <Button
-                aria-label={operationLabels[item]}
-                aria-pressed={operation === item}
-                className={operation === item ? classes.selectedOperator : ''}
-                key={item}
-                onClick={() => selectOperation(item)}
-                variant="secondary"
-              >
-                {operationButtonText[item]}
-              </Button>
-            ))}
-          </div>
-
           {showAdvanced && (
             <div aria-label="Operações avançadas" className={classes.advancedRow}>
               {advancedOperations.map((item) => (
@@ -266,52 +260,33 @@ export function CalculatorPage() {
             </div>
           )}
 
-          <div aria-label="Teclado numérico" className={classes.keypad}>
+          <div aria-label="Teclado da calculadora" className={classes.keypad} role="group">
             <Button aria-label="Limpar entrada" onClick={clear} variant="danger">AC</Button>
             <Button aria-label="Alternar sinal" onClick={toggleSign} variant="key">±</Button>
             <Button aria-label="Apagar último dígito" onClick={backspace} variant="key"><Delete aria-hidden="true" size={19} /></Button>
-            {['7', '8', '9', '4', '5', '6', '1', '2', '3', '0', ','].map((digit) => (
+            {renderOperation('divide')}
+            {['7', '8', '9'].map((digit) => (
               <Button aria-label={digit === ',' ? 'Separador decimal' : digit} key={digit} onClick={() => appendDigit(digit)} variant="key">
                 {digit}
               </Button>
             ))}
+            {renderOperation('multiply')}
+            {['4', '5', '6'].map((digit) => (
+              <Button aria-label={digit} key={digit} onClick={() => appendDigit(digit)} variant="key">{digit}</Button>
+            ))}
+            {renderOperation('subtract')}
+            {['1', '2', '3'].map((digit) => (
+              <Button aria-label={digit} key={digit} onClick={() => appendDigit(digit)} variant="key">{digit}</Button>
+            ))}
+            {renderOperation('add')}
+            <Button aria-label="0" className={classes.zero} onClick={() => appendDigit('0')} variant="key">0</Button>
+            <Button aria-label="Separador decimal" onClick={() => appendDigit(',')} variant="key">,</Button>
             <Button aria-label="Calcular" className={classes.equals} disabled={mutation.isPending} onClick={() => void calculate()} variant="primary">
               {mutation.isPending ? 'Calculando…' : <><Equal aria-hidden="true" size={20} /><span>Calcular</span></>}
             </Button>
           </div>
         </Card>
 
-        <aside className={classes.recentPanel}>
-          <div className={classes.recentHeader}>
-            <div className={classes.recentTitle}>
-              <Clock3 aria-hidden="true" size={18} />
-              <Typography as="h2" variant="title">Recentes</Typography>
-            </div>
-            <Link className={classes.viewAll} to="/history">Ver tudo <ArrowUpRight aria-hidden="true" size={15} /></Link>
-          </div>
-          {history.isPending && <p className={classes.muted} role="status">Carregando histórico…</p>}
-          {history.isError && <p className={classes.muted} role="status">Histórico indisponível no momento.</p>}
-          {history.isSuccess && history.data.items.length === 0 && <p className={classes.muted}>Nenhum cálculo recente.</p>}
-          {history.isSuccess && history.data.items.length > 0 && (
-            <ul className={classes.recentList}>
-              {history.data.items.map((item) => (
-                <li key={item.id}>
-                  <Link className={classes.recentItem} to={`/history/${item.id}`}>
-                    <span>
-                      <span className={classes.recentExpression}>{formatExpression(item)}</span>
-                      <span className={classes.recentOperation}>{operationLabels[item.operation]}</span>
-                    </span>
-                    <span className={classes.recentResult}>{formatNumber(item.result)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-          <div className={classes.keyboardHint}>
-            <Typography as="p" variant="label">Atalhos de teclado</Typography>
-            <p><kbd>Enter</kbd> calcular <kbd>Esc</kbd> limpar</p>
-          </div>
-        </aside>
       </div>
     </div>
   );
