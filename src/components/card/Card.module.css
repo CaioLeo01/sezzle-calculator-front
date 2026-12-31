@@ -1,0 +1,26 @@
+.card {
+  background: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant-soft);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+}
+
+.elevated {
+  box-shadow: var(--shadow-card);
+}
+
+.action {
+  background: var(--color-surface-lowest);
+  border-radius: var(--radius-lg);
+}
+
+.interactive {
+  background: var(--color-surface-lowest);
+  border-radius: var(--radius-md);
+  transition: background-color var(--motion-key), border-color var(--motion-key);
+}
+
+.interactive:hover {
+  background: var(--color-surface-high);
+  border-color: var(--color-outline);
+}
