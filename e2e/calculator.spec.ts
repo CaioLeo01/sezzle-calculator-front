@@ -33,7 +33,50 @@ test('calculates through the API and the saved result appears in history', async
   await expect(page.getByRole('link', { name: /Abrir cálculo 1/ })).toContainText('= 5');
 });
 
-test('calculator view has no critical or serious accessibility violations', async ({ page }) => {
+test('calculator view has no WCAG 2.2 AA accessibility violations in light and dark themes', async ({ page }) => {
+  await page.route('**/health/ready', async (route) => route.fulfill({ status: 200, json: { status: 'ok' } }));
+  await page.route('**/api/v1/calculations**', async (route) => route.fulfill({
+    status: 200,
+    json: { items: [], pagination: { limit: 20, offset: 0, total: 0 } },
+  }));
+
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme });
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Uma conta de cada vez.' })).toBeVisible();
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(results.violations.map(({ id, impact, nodes }) => ({
+      id,
+      impact,
+      nodes: nodes.map(({ target, failureSummary }) => ({ target, failureSummary })),
+    })), `calculator violations in ${colorScheme} theme`).toEqual([]);
+  }
+});
+
+test('history view has no WCAG 2.2 AA accessibility violations in light and dark themes', async ({ page }) => {
+  await page.route('**/api/v1/calculations**', async (route) => route.fulfill({
+    status: 200,
+    json: { items: [], pagination: { limit: 10, offset: 0, total: 0 } },
+  }));
+
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme });
+    await page.goto('/history');
+    await expect(page.getByRole('heading', { name: 'Histórico' })).toBeVisible();
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(results.violations.map(({ id, impact, nodes }) => ({
+      id,
+      impact,
+      nodes: nodes.map(({ target, failureSummary }) => ({ target, failureSummary })),
+    })), `history violations in ${colorScheme} theme`).toEqual([]);
+  }
+});
+
+test('segmented navigation slides smoothly and respects reduced motion', async ({ page }) => {
   await page.route('**/health/ready', async (route) => route.fulfill({ status: 200, json: { status: 'ok' } }));
   await page.route('**/api/v1/calculations**', async (route) => route.fulfill({
     status: 200,
@@ -41,8 +84,16 @@ test('calculator view has no critical or serious accessibility violations', asyn
   }));
 
   await page.goto('/');
-  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-  expect(results.violations.filter((violation) => ['critical', 'serious'].includes(violation.impact ?? ''))).toEqual([]);
+  const indicator = page.getByTestId('navigation-indicator');
+  const transitionDuration = async () => indicator.evaluate((element) => {
+    const value = getComputedStyle(element).transitionDuration.split(',')[0] ?? '0s';
+    const duration = Number.parseFloat(value);
+    return value.trim().endsWith('ms') ? duration / 1000 : duration;
+  });
+
+  expect(await transitionDuration()).toBeGreaterThanOrEqual(0.25);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await transitionDuration()).toBeLessThan(0.05);
 });
 
 test('calculator fits a narrow viewport without horizontal or vertical scrolling', async ({ page }) => {
