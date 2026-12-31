@@ -24,6 +24,8 @@ Manrope cuida de títulos, Instrument Sans de conteúdo e Red Hat Mono do visor.
 - `Card`: elevated, action e interactive.
 - `Toggle`: switch semântico com `aria-checked`.
 - `Typography`: display, headline, title, body, label e mono.
+- Navegação: segmented control com indicador deslizante entre Calculadora e Histórico; a transição respeita `prefers-reduced-motion`.
+- Calculadora: visor e expressão no topo, teclado vertical de quatro colunas logo abaixo e painel dimensionado em proporção mais alta que larga.
 
 As telas importam os mesmos componentes e as mesmas variáveis CSS. CSS inline é proibido; o lint executa uma verificação dedicada de atributos/props `style` nos arquivos TSX.
 

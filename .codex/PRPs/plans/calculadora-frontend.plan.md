@@ -157,7 +157,7 @@ Node/npm estão disponíveis via Volta para executar os comandos. Nenhum teste f
 - .env versionado declara as chaves sem valores de profile; os perfis locais fornecem os valores e não há .env.example.
 - O .gitignore usa regras do frontend e ignora arquivos .env.* de profile, node_modules e artefatos de build; o .env base permanece rastreável.
 - As telas Calculator/History seguem os protótipos Stitch e usam o DS Sezzle implementado no projeto.
-- A tela de calculadora exibe todos os controles e o teclado sem rolagem vertical em viewports desktop/mobile padrão.
+- A tela de calculadora usa proporção vertical, com expressão no topo e teclado de quatro colunas abaixo; todos os controles ficam visíveis sem rolagem em viewports desktop/mobile padrão.
 - Componentes do DS e das telas Stitch estão autorizados; CSS inline nunca é usado.
 - Há testes unitários de services, queries, mutation e composição.
 - README aponta para docs/; AGENTS.md documenta setup, ambiente, Design System e proibição de CSS inline.

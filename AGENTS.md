@@ -20,7 +20,7 @@
 - CSS inline é proibido. Não use atributo HTML `style`, prop React `style={{...}}` ou qualquer outra forma de CSS inline.
 - Use CSS Modules ou arquivos CSS externos e consuma os tokens semânticos de `src/styles/tokens.css`.
 - Não carregue Tailwind por CDN. Preserve estados de foco visíveis, responsividade e `prefers-reduced-motion`.
-- Mantenha a calculadora inteira visível em viewports desktop e mobile comuns, sem rolagem vertical para alcançar o teclado. Ajuste o espaçamento para alturas menores sem esconder controles.
+- Mantenha a calculadora em coluna, com expressão acima do teclado e proporção vertical. Deixe todos os controles visíveis em viewports desktop e mobile comuns, sem rolagem vertical para alcançar o teclado; ajuste o espaçamento para alturas menores sem esconder controles.
 
 ## Configuração
 
