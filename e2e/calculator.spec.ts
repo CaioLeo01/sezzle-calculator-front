@@ -1,6 +1,32 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+test('header keeps the full navigation inside responsive viewports with right padding', async ({ page }) => {
+  await page.route('**/health/ready', async (route) => route.fulfill({ status: 200, json: { status: 'ok' } }));
+  await page.route('**/api/v1/calculations**', async (route) => route.fulfill({
+    status: 200,
+    json: { items: [], pagination: { limit: 20, offset: 0, total: 0 } },
+  }));
+
+  await page.goto('/');
+  for (const width of [320, 335, 360, 390]) {
+    await page.setViewportSize({ width, height: 740 });
+    const layout = await page.evaluate(() => ({
+      clientWidth: document.documentElement.clientWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+      brandRight: document.querySelector('header > a')?.getBoundingClientRect().right ?? Infinity,
+      navigationLeft: document.querySelector('nav')?.getBoundingClientRect().left ?? -Infinity,
+      navigationRight: document.querySelector('nav')?.getBoundingClientRect().right ?? Infinity,
+      historyLinkRight: Array.from(document.querySelectorAll('nav a'))[1]?.getBoundingClientRect().right ?? Infinity,
+    }));
+    expect(layout.scrollWidth, `page should not overflow at ${width}px`).toBeLessThanOrEqual(layout.clientWidth);
+    expect(layout.navigationLeft, `brand and navigation should not overlap at ${width}px`).toBeGreaterThanOrEqual(layout.brandRight);
+    expect(layout.navigationRight, `navigation should fit at ${width}px`).toBeLessThanOrEqual(layout.clientWidth);
+    expect(layout.historyLinkRight, `history link should fit at ${width}px`).toBeLessThanOrEqual(layout.clientWidth);
+    expect(layout.clientWidth - layout.navigationRight, `navigation should keep 20px of right padding at ${width}px`).toBeGreaterThanOrEqual(20);
+  }
+});
+
 test('calculates through the API and the saved result appears in history', async ({ page }) => {
   const records: Array<{ id: number; operation: string; operands: number[]; result: number; createdAt: string }> = [];
 
