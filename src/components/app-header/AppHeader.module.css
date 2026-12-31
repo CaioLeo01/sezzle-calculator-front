@@ -55,7 +55,7 @@
   pointer-events: none;
   position: absolute;
   top: 4px;
-  transition: transform var(--motion-key);
+  transition: transform var(--motion-segment);
   width: calc((100% - 12px) / 2);
   z-index: 0;
 }

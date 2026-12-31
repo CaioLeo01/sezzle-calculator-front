@@ -44,6 +44,7 @@
   --radius-pill: 9999px;
   --motion-key: 90ms ease-out;
   --motion-panel: 220ms cubic-bezier(0.2, 0, 0, 1);
+  --motion-segment: 300ms cubic-bezier(0.22, 1, 0.36, 1);
   --shadow-card: 0 20px 55px rgb(54 31 27 / 7%);
 }
 
