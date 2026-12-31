@@ -44,7 +44,10 @@ describe('CalculatorPage', () => {
 
     await waitFor(() => expect(apiService.calculate).toHaveBeenCalledWith({ operation: 'add', operands: [2, 3] }));
     expect(await screen.findByLabelText('Visor da calculadora')).toHaveTextContent('5');
-    expect(screen.getByRole('status')).toHaveTextContent('Salvo no histórico #42');
+    expect(screen.getByRole('status')).toHaveTextContent('Cálculo salvo');
+    expect(screen.getByRole('status')).toHaveTextContent('histórico #42');
+    expect(screen.queryByRole('button', { name: 'Limpar tudo' })).not.toBeInTheDocument();
+    expect(screen.queryByText('Expressão atual', { exact: true })).not.toBeInTheDocument();
   });
 
   it('sends one operand for square root', async () => {
@@ -96,7 +99,8 @@ describe('CalculatorPage', () => {
     await user.click(screen.getByRole('button', { name: '0' }));
     await user.click(screen.getByRole('button', { name: 'Calcular' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Expressão inválida');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Não foi possível calcular');
+    expect(screen.getByRole('alert')).toHaveTextContent('Expressão inválida');
     expect(screen.queryByText('database internals')).not.toBeInTheDocument();
   });
 
@@ -112,6 +116,7 @@ describe('CalculatorPage', () => {
     const submit = screen.getByRole('button', { name: 'Calcular' });
     await user.click(submit);
     expect(screen.getByRole('button', { name: 'Calcular' })).toBeDisabled();
+    expect(screen.getByRole('status')).toHaveTextContent('Calculando');
     await user.click(screen.getByRole('button', { name: 'Calcular' }));
     expect(apiService.calculate).toHaveBeenCalledTimes(1);
 

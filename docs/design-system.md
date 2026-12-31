@@ -24,6 +24,7 @@ Manrope cuida de títulos, Instrument Sans de conteúdo e Red Hat Mono do visor.
 - `Card`: elevated, action e interactive.
 - `Toggle`: switch semântico com `aria-checked`.
 - `Typography`: display, headline, title, body, label e mono.
+- `Toast`: notificação abaixo do header e alinhada ao canto superior direito, inspirada no componente de notificações do Stitch, com estados `default`, `success` e `error`, ícone, título, descrição e botão acessível para fechar. Entra deslizando da direita para a esquerda, permanece por 5 segundos e sai com uma animação curta. O estado padrão informa que a API está processando o cálculo; sucesso confirma o resultado salvo no histórico; erro apresenta mensagens seguras para validações e falhas da API. A animação respeita `prefers-reduced-motion`.
 - Navegação: segmented control com indicador deslizante de 300 ms entre Calculadora e Histórico; a transição respeita `prefers-reduced-motion`.
 - Calculadora: visor e expressão no topo, teclado vertical de quatro colunas logo abaixo e painel dimensionado em proporção mais alta que larga.
 

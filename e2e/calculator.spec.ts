@@ -60,8 +60,14 @@ test('calculates through the API and the saved result appears in history', async
   await page.getByRole('button', { name: '2', exact: true }).click();
   await page.getByRole('button', { name: 'Adição' }).click();
   await page.getByRole('button', { name: '3', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Limpar tudo' })).toHaveCount(0);
+  await expect(page.getByText('Expressão atual', { exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: 'Calcular' }).click();
   await expect(page.getByLabel('Visor da calculadora')).toHaveText('5');
+  await expect(page.getByRole('status')).toContainText('Cálculo salvo');
+  const toastTop = await page.getByRole('status').evaluate((toast) => toast.getBoundingClientRect().top);
+  const headerBottom = await page.getByRole('banner').evaluate((header) => header.getBoundingClientRect().bottom);
+  expect(toastTop, 'toast should appear below the shared header').toBeGreaterThanOrEqual(headerBottom);
 
   await page.getByRole('link', { name: /Histórico/ }).click();
   await expect(page.getByRole('link', { name: /Abrir cálculo 1/ })).toContainText('2 + 3');
@@ -213,7 +219,7 @@ test('brand is Sezzle and the full calculator fits standard desktop and mobile h
   await page.getByRole('button', { name: 'Adição' }).click();
   await page.getByRole('button', { name: '3', exact: true }).click();
   await page.getByRole('button', { name: 'Calcular' }).click();
-  await expect(page.getByText('Salvo no histórico #1')).toBeVisible();
+  await expect(page.getByRole('status')).toContainText('Cálculo salvo');
 
   for (const viewport of [{ width: 1366, height: 600 }, { width: 1280, height: 720 }, { width: 390, height: 844 }, { width: 390, height: 667 }]) {
     await page.setViewportSize(viewport);

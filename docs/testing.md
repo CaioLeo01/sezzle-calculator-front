@@ -2,7 +2,7 @@
 
 ## Unitários e integração de UI
 
-Vitest e Testing Library cobrem o contrato dos services (todos os endpoints, body, query string, erros, respostas inválidas, URL ausente e cancelamento), seleção de profile, query keys, paginação, invalidação, componentes do DS e estados/fluxos de Calculadora e Histórico.
+Vitest e Testing Library cobrem o contrato dos services (todos os endpoints, body, query string, erros, respostas inválidas, URL ausente e cancelamento), seleção de profile, query keys, paginação, invalidação, componentes do DS (incluindo os três estados de Toast e fechamento acessível) e estados/fluxos de Calculadora e Histórico.
 
 ## E2E e acessibilidade
 

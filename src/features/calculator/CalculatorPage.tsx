@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Delete, Equal, RotateCcw } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Delete, Equal } from 'lucide-react';
 import { Button } from '../../components/button/Button';
 import { Card } from '../../components/card/Card';
+import { Toast } from '../../components/toast/Toast';
+import type { ToastVariant } from '../../components/toast/Toast';
 import { Toggle } from '../../components/toggle/Toggle';
 import { Typography } from '../../components/typography/Typography';
 import { useCalculateMutation } from '../../queries/calculation.queries';
@@ -10,6 +12,8 @@ import type { Operation } from '../../types/calculation';
 import classes from './CalculatorPage.module.css';
 
 const advancedOperations: Operation[] = ['power', 'sqrt', 'percentage'];
+type ToastState = { id: number; variant: ToastVariant; title: string; message: string };
+type ToastPayload = Omit<ToastState, 'id'>;
 const operationButtonText: Record<Operation, string> = {
   add: '+',
   subtract: '−',
@@ -43,8 +47,13 @@ export function CalculatorPage() {
   const [firstOperand, setFirstOperand] = useState<string | null>(null);
   const [operation, setOperation] = useState<Operation | null>(null);
   const [showAdvanced, setShowAdvanced] = useState(false);
-  const [formError, setFormError] = useState<string | null>(null);
-  const [resultLabel, setResultLabel] = useState<string | null>(null);
+  const [toast, setToast] = useState<ToastState | null>(null);
+  const toastSequence = useRef(0);
+  const presentToast = useCallback((nextToast: ToastPayload) => {
+    toastSequence.current += 1;
+    setToast({ ...nextToast, id: toastSequence.current });
+  }, []);
+  const dismissToast = useCallback(() => setToast(null), []);
   const mutation = useCalculateMutation();
   const result = mutation.data;
 
@@ -52,14 +61,12 @@ export function CalculatorPage() {
     setCurrentInput('');
     setFirstOperand(null);
     setOperation(null);
-    setFormError(null);
-    setResultLabel(null);
+    setToast(null);
     mutation.reset();
   }, [mutation]);
 
   const appendDigit = useCallback((digit: string) => {
-    setFormError(null);
-    setResultLabel(null);
+    setToast(null);
     if (result) {
       mutation.reset();
       setFirstOperand(null);
@@ -75,22 +82,20 @@ export function CalculatorPage() {
   }, [mutation, result]);
 
   const selectOperation = useCallback((nextOperation: Operation) => {
-    setFormError(null);
-    setResultLabel(null);
+    setToast(null);
     const candidate = result ? String(result.result) : currentInput;
     if (candidate === '' && firstOperand === null) {
-      setFormError('Digite um valor antes de escolher a operação.');
+      presentToast({ variant: 'error', title: 'Digite um valor', message: 'Informe um número antes de escolher a operação.' });
       return;
     }
     if (candidate !== '') setFirstOperand(candidate);
     setCurrentInput('');
     setOperation(nextOperation);
     mutation.reset();
-  }, [currentInput, firstOperand, mutation, result]);
+  }, [currentInput, firstOperand, mutation, presentToast, result]);
 
   const backspace = useCallback(() => {
-    setFormError(null);
-    setResultLabel(null);
+    setToast(null);
     if (result) {
       mutation.reset();
       setCurrentInput(String(result.result));
@@ -101,16 +106,14 @@ export function CalculatorPage() {
 
   const toggleSign = useCallback(() => {
     setCurrentInput((previous) => (previous.startsWith('-') ? previous.slice(1) : `-${previous || '0'}`));
-    setFormError(null);
-    setResultLabel(null);
+    setToast(null);
   }, []);
 
   const calculate = useCallback(async () => {
     if (mutation.isPending) return;
-    setFormError(null);
-    setResultLabel(null);
+    setToast(null);
     if (!operation) {
-      setFormError('Escolha uma operação para continuar.');
+      presentToast({ variant: 'error', title: 'Escolha uma operação', message: 'Selecione uma operação para continuar o cálculo.' });
       return;
     }
 
@@ -118,24 +121,29 @@ export function CalculatorPage() {
       ? [firstOperand ?? currentInput]
       : [firstOperand ?? '', currentInput];
     if (rawOperands.some((value) => value.trim() === '')) {
-      setFormError('Digite todos os valores antes de calcular.');
+      presentToast({ variant: 'error', title: 'Faltam valores', message: 'Digite todos os valores antes de calcular.' });
       return;
     }
 
     const operands = rawOperands.map(parseInput);
     if (operands.some((value) => !Number.isFinite(value))) {
-      setFormError('Digite valores numéricos válidos.');
+      presentToast({ variant: 'error', title: 'Valor inválido', message: 'Digite valores numéricos válidos.' });
       return;
     }
 
     try {
+      presentToast({ variant: 'default', title: 'Calculando', message: 'Aguardando resposta da API.' });
       const calculation = await mutation.mutateAsync({ operation, operands });
       setCurrentInput(String(calculation.result));
-      setResultLabel(`Salvo no histórico #${calculation.id}`);
+      presentToast({
+        variant: 'success',
+        title: 'Cálculo salvo',
+        message: `Resultado ${formatNumber(calculation.result)} · histórico #${calculation.id}.`,
+      });
     } catch (error) {
-      setFormError(describeError(error));
+      presentToast({ variant: 'error', title: 'Não foi possível calcular', message: describeError(error) });
     }
-  }, [currentInput, firstOperand, mutation, operation]);
+  }, [currentInput, firstOperand, mutation, operation, presentToast]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -209,18 +217,6 @@ export function CalculatorPage() {
 
       <div className={classes.contentGrid}>
         <Card className={classes.calculatorCard}>
-          <div className={classes.displayHeader}>
-            {formError ? (
-              <p className={classes.errorMessage} role="alert">{formError}</p>
-            ) : resultLabel ? (
-              <p className={classes.successMessage} role="status">{resultLabel}</p>
-            ) : (
-              <Typography as="p" variant="label">Expressão atual</Typography>
-            )}
-            <Button aria-label="Limpar tudo" iconOnly onClick={clear} variant="quiet">
-              <RotateCcw aria-hidden="true" size={17} />
-            </Button>
-          </div>
           <div aria-live="polite" className={classes.display}>
             <Typography aria-label="Expressão atual" className={classes.expression} variant="mono">{expression}</Typography>
             <Typography aria-label="Visor da calculadora" className={classes.result} variant="display">
@@ -283,6 +279,15 @@ export function CalculatorPage() {
         </Card>
 
       </div>
+      {toast && (
+        <Toast
+          key={toast.id}
+          message={toast.message}
+          onClose={dismissToast}
+          title={toast.title}
+          variant={toast.variant}
+        />
+      )}
     </div>
   );
 }

@@ -6,7 +6,7 @@ A interface inclui recursos que ajudam pessoas cegas ou com baixa visão e tamb�
 
 - Estrutura com cabeçalho, navegação identificada, conteúdo principal e rodapé; os títulos das telas usam hierarquia semântica.
 - Navegação feita por links nativos. O React Router informa a tela atual com `aria-current="page"`, e o indicador visual do menu é ignorado pelo leitor de tela.
-- Botões de ícone e operações têm nomes acessíveis; o switch de operações avançadas expõe seu estado. O visor e os estados de conexão, sucesso e erro usam rótulos e anúncios apropriados (`aria-live`, `role="status"` e `role="alert"`).
+- Botões de ícone e operações têm nomes acessíveis; o switch de operações avançadas expõe seu estado. O visor tem nome acessível sem texto visual adicional. As notificações padrão e de sucesso usam `role="status"` com anúncio educado; erros usam `role="alert"` com anúncio imediato. Cada toast fecha manualmente por um botão nomeado “Fechar notificação” ou automaticamente após 5 segundos; a transição respeita `prefers-reduced-motion`.
 - O campo de busca do histórico tem um rótulo associado, e cada registro informa a expressão e o resultado ao leitor de tela.
 - Links, botões e campos podem ser percorridos com a ordem de foco do navegador. Os componentes exibem foco visual; a maioria dos botões tem 44 px de altura, e os controles compactos continuam acima do alvo mínimo de 24 × 24 px da WCAG 2.2 AA.
 - A calculadora aceita teclado: números, vírgula ou ponto, `+`, `-`, `*`, `/`, `Enter` ou `=`, `Esc`, `Backspace` e `F` para alternar operações avançadas. Os atalhos globais não interceptam teclas enquanto o foco está em controles de formulário.

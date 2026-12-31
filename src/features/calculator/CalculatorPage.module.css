@@ -36,21 +36,11 @@
   padding: 12px;
 }
 
-.displayHeader,
 .modeRow,
 .modeLabel {
   align-items: center;
   display: flex;
   justify-content: space-between;
-}
-
-.displayHeader {
-  margin-bottom: 4px;
-}
-
-.displayHeader button {
-  min-height: 38px;
-  min-width: 38px;
 }
 
 .display {
@@ -71,29 +61,6 @@
 .result {
   margin-top: 8px;
   overflow-wrap: anywhere;
-}
-
-.successMessage,
-.errorMessage {
-  flex: 1;
-  line-height: 1.25;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  border-radius: var(--radius);
-  font-size: 0.7rem;
-  margin: 0;
-  padding: 4px 7px;
-  text-align: left;
-}
-
-.successMessage {
-  background: color-mix(in srgb, var(--color-tertiary) 12%, var(--color-surface-lowest));
-  color: var(--color-tertiary);
-}
-
-.errorMessage {
-  background: var(--color-error-container);
-  color: var(--color-error-ink);
 }
 
 .modeRow {
