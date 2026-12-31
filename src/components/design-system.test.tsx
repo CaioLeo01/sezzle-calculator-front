@@ -6,7 +6,7 @@ import { Card } from './card/Card';
 import { Toggle } from './toggle/Toggle';
 import { Typography } from './typography/Typography';
 
-describe('Ábaco design system components', () => {
+describe('Sezzle design system components', () => {
   it('renders button variants with native disabled behavior', async () => {
     const onClick = vi.fn();
     const user = userEvent.setup();

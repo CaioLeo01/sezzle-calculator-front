@@ -9,7 +9,7 @@ import { resolveProfileEnvironment } from '../../vite.config';
 const temporaryDirectories: string[] = [];
 
 function createEnvironment(base: string, develop = '', homol = '', prod = ''): string {
-  const root = mkdtempSync(join(tmpdir(), 'abaco-profile-'));
+  const root = mkdtempSync(join(tmpdir(), 'sezzle-profile-'));
   temporaryDirectories.push(root);
   writeFileSync(join(root, '.env'), base);
   if (develop) writeFileSync(join(root, '.env.develop'), develop);

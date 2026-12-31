@@ -46,7 +46,7 @@ describe('CalculatorPage', () => {
 
     await waitFor(() => expect(apiService.calculate).toHaveBeenCalledWith({ operation: 'add', operands: [2, 3] }));
     expect(await screen.findByLabelText('Visor da calculadora')).toHaveTextContent('5');
-    expect(screen.getByRole('status')).toHaveTextContent('Resultado salvo no histórico #42');
+    expect(screen.getByRole('status')).toHaveTextContent('Salvo no histórico #42');
   });
 
   it('sends one operand for square root', async () => {

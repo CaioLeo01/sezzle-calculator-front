@@ -45,7 +45,7 @@ test('calculator view has no critical or serious accessibility violations', asyn
   expect(results.violations.filter((violation) => ['critical', 'serious'].includes(violation.impact ?? ''))).toEqual([]);
 });
 
-test('calculator reflows to a narrow viewport without horizontal overflow', async ({ page }) => {
+test('calculator fits a narrow viewport without horizontal or vertical scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.route('**/health/ready', async (route) => route.fulfill({ status: 200, json: { status: 'ok' } }));
   await page.route('**/api/v1/calculations**', async (route) => route.fulfill({
@@ -57,7 +57,49 @@ test('calculator reflows to a narrow viewport without horizontal overflow', asyn
   const dimensions = await page.evaluate(() => ({
     clientWidth: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth,
+    clientHeight: document.documentElement.clientHeight,
+    scrollHeight: document.documentElement.scrollHeight,
+    keypadBottom: document.querySelector('[aria-label="Teclado numérico"]')?.getBoundingClientRect().bottom ?? Infinity,
   }));
   expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
+  expect(dimensions.scrollHeight).toBeLessThanOrEqual(dimensions.clientHeight);
+  expect(dimensions.keypadBottom).toBeLessThanOrEqual(dimensions.clientHeight);
   await expect(page.getByRole('heading', { name: 'Uma conta de cada vez.' })).toBeVisible();
+});
+
+test('brand is Sezzle and the full calculator fits standard desktop and mobile heights', async ({ page }) => {
+  await page.route('**/health/ready', async (route) => route.fulfill({ status: 200, json: { status: 'ok' } }));
+  await page.route('**/api/v1/calculations**', async (route) => {
+    if (route.request().method() === 'POST') {
+      await route.fulfill({
+        status: 201,
+        json: { id: 1, operation: 'add', operands: [2, 3], result: 5, createdAt: '2026-12-31T12:00:00Z' },
+      });
+      return;
+    }
+    await route.fulfill({
+      status: 200,
+      json: { items: [], pagination: { limit: 20, offset: 0, total: 0 } },
+    });
+  });
+
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Sezzle, ir para calculadora' })).toBeVisible();
+  await page.getByRole('switch', { name: 'Mostrar operações avançadas' }).click();
+  await page.getByRole('button', { name: '2', exact: true }).click();
+  await page.getByRole('button', { name: 'Adição' }).click();
+  await page.getByRole('button', { name: '3', exact: true }).click();
+  await page.getByRole('button', { name: 'Calcular' }).click();
+  await expect(page.getByText('Salvo no histórico #1')).toBeVisible();
+
+  for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 }, { width: 390, height: 667 }]) {
+    await page.setViewportSize(viewport);
+    const dimensions = await page.evaluate(() => ({
+      clientHeight: document.documentElement.clientHeight,
+      scrollHeight: document.documentElement.scrollHeight,
+      keypadBottom: document.querySelector('[aria-label="Teclado numérico"]')?.getBoundingClientRect().bottom ?? Infinity,
+    }));
+    expect(dimensions.scrollHeight, `page should fit at ${viewport.width}x${viewport.height}`).toBeLessThanOrEqual(dimensions.clientHeight);
+    expect(dimensions.keypadBottom, `calculator should fit at ${viewport.width}x${viewport.height}`).toBeLessThanOrEqual(dimensions.clientHeight);
+  }
 });
