@@ -7,7 +7,7 @@ import { HistoryPage } from './HistoryPage';
 import { apiService } from '../../services/api';
 
 vi.mock('../../services/api', () => ({
-  apiService: { calculate: vi.fn(), listCalculations: vi.fn(), getCalculation: vi.fn(), health: vi.fn() },
+  apiService: { listCalculations: vi.fn(), getCalculation: vi.fn() },
 }));
 
 function renderHistory(path = '/history') {

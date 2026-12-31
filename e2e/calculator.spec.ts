@@ -2,7 +2,12 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test('header keeps the full navigation inside responsive viewports with right padding', async ({ page }) => {
-  await page.route('**/health/ready', async (route) => route.fulfill({ status: 200, json: { status: 'ok' } }));
+  const monitoringRequests: string[] = [];
+  page.on('request', (request) => {
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith('/health/')) monitoringRequests.push(path);
+  });
+
   await page.route('**/api/v1/calculations**', async (route) => route.fulfill({
     status: 200,
     json: { items: [], pagination: { limit: 20, offset: 0, total: 0 } },
@@ -25,12 +30,16 @@ test('header keeps the full navigation inside responsive viewports with right pa
     expect(layout.historyLinkRight, `history link should fit at ${width}px`).toBeLessThanOrEqual(layout.clientWidth);
     expect(layout.clientWidth - layout.navigationRight, `navigation should keep 20px of right padding at ${width}px`).toBeGreaterThanOrEqual(20);
   }
+
+  await expect(page.getByRole('heading', { name: 'Uma conta de cada vez.' })).toBeVisible();
+  await page.getByRole('link', { name: 'Histórico' }).click();
+  await expect(page.getByRole('heading', { name: 'Histórico' })).toBeVisible();
+  expect(monitoringRequests).toEqual([]);
 });
 
 test('calculates through the API and the saved result appears in history', async ({ page }) => {
   const records: Array<{ id: number; operation: string; operands: number[]; result: number; createdAt: string }> = [];
 
-  await page.route('**/health/ready', async (route) => route.fulfill({ status: 200, json: { status: 'ok' } }));
   await page.route('**/api/v1/calculations**', async (route) => {
     const request = route.request();
     if (request.method() === 'POST') {
@@ -60,7 +69,6 @@ test('calculates through the API and the saved result appears in history', async
 });
 
 test('calculator view has no WCAG 2.2 AA accessibility violations in light and dark themes', async ({ page }) => {
-  await page.route('**/health/ready', async (route) => route.fulfill({ status: 200, json: { status: 'ok' } }));
   await page.route('**/api/v1/calculations**', async (route) => route.fulfill({
     status: 200,
     json: { items: [], pagination: { limit: 20, offset: 0, total: 0 } },
@@ -103,7 +111,6 @@ test('history view has no WCAG 2.2 AA accessibility violations in light and dark
 });
 
 test('segmented navigation slides smoothly and respects reduced motion', async ({ page }) => {
-  await page.route('**/health/ready', async (route) => route.fulfill({ status: 200, json: { status: 'ok' } }));
   await page.route('**/api/v1/calculations**', async (route) => route.fulfill({
     status: 200,
     json: { items: [], pagination: { limit: 20, offset: 0, total: 0 } },
@@ -124,7 +131,6 @@ test('segmented navigation slides smoothly and respects reduced motion', async (
 
 test('calculator fits a narrow viewport without horizontal or vertical scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.route('**/health/ready', async (route) => route.fulfill({ status: 200, json: { status: 'ok' } }));
   await page.route('**/api/v1/calculations**', async (route) => route.fulfill({
     status: 200,
     json: { items: [], pagination: { limit: 20, offset: 0, total: 0 } },
@@ -153,7 +159,6 @@ test('brand is Sezzle and the full calculator fits standard desktop and mobile h
     createdAt: '2026-12-31T12:00:00Z',
   }));
 
-  await page.route('**/health/ready', async (route) => route.fulfill({ status: 200, json: { status: 'ok' } }));
   await page.route('**/api/v1/calculations**', async (route) => {
     if (route.request().method() === 'POST') {
       await route.fulfill({

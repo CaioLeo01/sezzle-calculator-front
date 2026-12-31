@@ -60,18 +60,6 @@ describe('createApiService', () => {
     expect(fetcher.mock.calls[1]?.[0]).toBe('http://localhost:7070/api/v1/calculations/41');
   });
 
-  it('checks liveness and readiness endpoints', async () => {
-    const fetcher = vi.fn().mockImplementation(() => Promise.resolve(response({ status: 'ok' })));
-    const service = createApiService('http://localhost:7070', fetcher);
-
-    await service.health('live');
-    await service.health('ready');
-    expect(fetcher.mock.calls.map((call) => call[0])).toEqual([
-      'http://localhost:7070/health/live',
-      'http://localhost:7070/health/ready',
-    ]);
-  });
-
   it('passes cancellation signals to fetch', async () => {
     const fetcher = vi.fn().mockResolvedValue(response({ items: [], pagination: { limit: 20, offset: 0, total: 0 } }));
     const service = createApiService('http://localhost:7070', fetcher);
@@ -96,14 +84,14 @@ describe('createApiService', () => {
       init?.signal?.addEventListener('abort', () => reject(init.signal?.reason), { once: true });
     }));
     const timeoutService = createApiService('http://localhost:7070', timeoutFetcher, 5);
-    await expect(timeoutService.health('live')).rejects.toMatchObject({ code: 'timeout_error' });
+    await expect(timeoutService.listCalculations()).rejects.toMatchObject({ code: 'timeout_error' });
   });
 
   it('maps ordinary network failures to a recoverable connection error', async () => {
     const fetcher = vi.fn().mockRejectedValue(new TypeError('socket details'));
     const service = createApiService('http://localhost:7070', fetcher);
 
-    await expect(service.health('ready')).rejects.toMatchObject({
+    await expect(service.listCalculations()).rejects.toMatchObject({
       code: 'network_error',
       message: 'Não foi possível conectar à API. Verifique a conexão e tente novamente.',
     });
@@ -150,7 +138,7 @@ describe('createApiService', () => {
     const fetcher = vi.fn();
     const service = createApiService('', fetcher);
 
-    await expect(service.health('live')).rejects.toMatchObject({ code: 'configuration_error' });
+    await expect(service.listCalculations()).rejects.toMatchObject({ code: 'configuration_error' });
     expect(fetcher).not.toHaveBeenCalled();
   });
 });

@@ -7,7 +7,7 @@ import { CalculatorPage } from './CalculatorPage';
 import { apiService } from '../../services/api';
 
 vi.mock('../../services/api', () => ({
-  apiService: { calculate: vi.fn(), listCalculations: vi.fn(), getCalculation: vi.fn(), health: vi.fn() },
+  apiService: { calculate: vi.fn() },
 }));
 
 function renderPage() {
@@ -30,8 +30,6 @@ const record = {
 describe('CalculatorPage', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.mocked(apiService.listCalculations).mockResolvedValue({ items: [], pagination: { limit: 3, offset: 0, total: 0 } });
-    vi.mocked(apiService.health).mockResolvedValue({ status: 'ok' });
   });
 
   it('sends entered operands to the API and renders the returned result', async () => {
