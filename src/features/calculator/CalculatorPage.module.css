@@ -1,4 +1,7 @@
 .page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   margin: 0 auto;
   max-width: 1050px;
 }
@@ -7,13 +10,14 @@
   align-items: end;
   display: flex;
   justify-content: space-between;
-  margin: 8px 0 28px;
+  flex: 0 0 auto;
+  margin: 0 0 10px;
 }
 
 .eyebrow {
   color: var(--color-primary);
   letter-spacing: 0.12em;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .apiStatus {
@@ -40,15 +44,19 @@
 }
 
 .contentGrid {
-  align-items: start;
+  align-items: stretch;
   display: grid;
-  gap: 22px;
-  grid-template-columns: minmax(0, 1fr) 275px;
+  flex: 1;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  min-height: 0;
 }
 
 .calculatorCard {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  padding: 24px;
+  padding: 12px;
 }
 
 .displayHeader,
@@ -62,15 +70,20 @@
 }
 
 .displayHeader {
-  margin-bottom: 10px;
+  margin-bottom: 4px;
+}
+
+.displayHeader button {
+  min-height: 38px;
+  min-width: 38px;
 }
 
 .display {
   background: var(--color-surface-lowest);
   border: 1px solid var(--color-outline-variant-soft);
   border-radius: var(--radius-lg);
-  min-height: 150px;
-  padding: 18px 22px;
+  min-height: 82px;
+  padding: 10px 16px;
   text-align: right;
 }
 
@@ -81,16 +94,21 @@
 }
 
 .result {
-  margin-top: 18px;
+  margin-top: 8px;
   overflow-wrap: anywhere;
 }
 
 .successMessage,
 .errorMessage {
+  flex: 1;
+  line-height: 1.25;
+  min-width: 0;
+  overflow-wrap: anywhere;
   border-radius: var(--radius);
-  font-size: 0.8rem;
-  margin: 12px 0 0;
-  padding: 9px 12px;
+  font-size: 0.7rem;
+  margin: 0;
+  padding: 4px 7px;
+  text-align: left;
 }
 
 .successMessage {
@@ -106,7 +124,7 @@
 .modeRow {
   align-items: end;
   gap: 16px;
-  margin: 22px 0 14px;
+  margin: 10px 0 7px;
 }
 
 .modeRow > div > p + p {
@@ -123,14 +141,16 @@
 .operationRow,
 .advancedRow {
   display: grid;
-  gap: 8px;
+  gap: 6px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-bottom: 12px;
+  margin-bottom: 7px;
 }
 
 .operationRow button,
 .advancedRow button {
+  min-height: 38px;
   min-width: 0;
+  padding-block: 5px;
 }
 
 .selectedOperator {
@@ -143,25 +163,30 @@
 
 .keypad {
   display: grid;
-  gap: 8px;
+  gap: 6px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.keypad button {
+  min-height: clamp(38px, 5vh, 44px);
+  padding-block: 5px;
 }
 
 .equals {
   grid-column: span 3;
-  min-height: 54px;
+  min-height: 40px;
 }
 
 .recentPanel {
   background: var(--color-surface-low);
   border: 1px solid var(--color-outline-variant-soft);
   border-radius: var(--radius-xl);
-  padding: 20px;
+  padding: 16px;
 }
 
 .recentHeader {
   gap: 10px;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
 .recentTitle {
@@ -207,7 +232,7 @@
   display: flex;
   gap: 10px;
   justify-content: space-between;
-  padding: 13px 0;
+  padding: 9px 0;
 }
 
 .recentItem > span:first-child {
@@ -242,15 +267,15 @@
 
 .keyboardHint {
   border-top: 1px solid var(--color-outline-variant-soft);
-  margin-top: 14px;
-  padding-top: 14px;
+  margin-top: 10px;
+  padding-top: 10px;
 }
 
 .keyboardHint p {
   color: var(--color-on-surface-variant);
   font-size: 0.73rem;
-  line-height: 2;
-  margin: 8px 0 0;
+  line-height: 1.6;
+  margin: 6px 0 0;
 }
 
 .keyboardHint kbd {
@@ -263,51 +288,125 @@
   padding: 2px 5px;
 }
 
-@media (max-width: 850px) {
-  .contentGrid {
-    grid-template-columns: minmax(0, 1fr) 235px;
-  }
-}
-
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .contentGrid {
     grid-template-columns: 1fr;
   }
 
   .recentPanel {
-    order: 2;
+    display: none;
   }
 }
 
 @media (max-width: 520px) {
   .intro {
-    align-items: start;
-    flex-direction: column;
-    gap: 12px;
+    align-items: center;
+    gap: 8px;
   }
 
   .calculatorCard {
-    padding: 16px;
+    padding: 10px;
   }
 
   .display {
-    min-height: 126px;
-    padding: 16px;
+    min-height: 72px;
+    padding: 8px 12px;
   }
 
   .modeRow {
-    align-items: start;
-    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 6px;
+  }
+
+  .modeRow > div > p + p {
+    font-size: 0.7rem;
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+
+  .modeLabel {
+    font-size: 0.68rem;
+    gap: 6px;
   }
 
   .operationRow,
   .advancedRow,
   .keypad {
-    gap: 6px;
+    gap: 5px;
   }
 
   .keypad button {
-    min-height: 50px;
-    padding-inline: 9px;
+    min-height: 40px;
+    padding: 4px 7px;
+  }
+
+  .keyboardHint {
+    display: none;
+  }
+}
+
+@media (max-height: 760px) {
+  .intro {
+    margin-bottom: 6px;
+  }
+
+  .calculatorCard {
+    padding: 10px;
+  }
+
+  .display {
+    min-height: 70px;
+    padding-block: 7px;
+  }
+
+  .result {
+    margin-top: 4px;
+  }
+
+  .modeRow {
+    margin: 7px 0 5px;
+  }
+
+  .operationRow,
+  .advancedRow {
+    margin-bottom: 5px;
+  }
+
+  .operationRow button,
+  .advancedRow button,
+  .keypad button {
+    min-height: 36px;
+    padding-block: 4px;
+  }
+
+  .keypad {
+    gap: 5px;
+  }
+}
+
+@media (max-height: 700px) {
+  .modeRow > div > p + p {
+    display: none;
+  }
+
+  .apiStatus {
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-height: 700px) and (max-width: 520px) {
+  .calculatorCard {
+    padding: 8px;
+  }
+
+  .display {
+    min-height: 60px;
+  }
+
+  .operationRow button,
+  .advancedRow button,
+  .keypad button {
+    min-height: 34px;
   }
 }

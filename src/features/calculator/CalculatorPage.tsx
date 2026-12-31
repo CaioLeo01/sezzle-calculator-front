@@ -135,7 +135,7 @@ export function CalculatorPage() {
     try {
       const calculation = await mutation.mutateAsync({ operation, operands });
       setCurrentInput(String(calculation.result));
-      setResultLabel(`Resultado salvo no histórico #${calculation.id}`);
+      setResultLabel(`Salvo no histórico #${calculation.id}`);
     } catch (error) {
       setFormError(describeError(error));
     }
@@ -206,7 +206,13 @@ export function CalculatorPage() {
       <div className={classes.contentGrid}>
         <Card className={classes.calculatorCard}>
           <div className={classes.displayHeader}>
-            <Typography as="p" variant="label">Expressão atual</Typography>
+            {formError ? (
+              <p className={classes.errorMessage} role="alert">{formError}</p>
+            ) : resultLabel ? (
+              <p className={classes.successMessage} role="status">{resultLabel}</p>
+            ) : (
+              <Typography as="p" variant="label">Expressão atual</Typography>
+            )}
             <Button aria-label="Limpar tudo" iconOnly onClick={clear} variant="quiet">
               <RotateCcw aria-hidden="true" size={17} />
             </Button>
@@ -217,9 +223,6 @@ export function CalculatorPage() {
               {result ? formatNumber(result.result) : visibleInput(currentInput) || '0'}
             </Typography>
           </div>
-          {resultLabel && <p className={classes.successMessage} role="status">{resultLabel}</p>}
-          {formError && <p className={classes.errorMessage} role="alert">{formError}</p>}
-
           <div className={classes.modeRow}>
             <div>
               <Typography as="p" variant="title">Operações</Typography>

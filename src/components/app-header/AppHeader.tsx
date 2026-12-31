@@ -5,9 +5,9 @@ import classes from './AppHeader.module.css';
 export function AppHeader() {
   return (
     <header className={classes.header}>
-      <NavLink aria-label="Ábaco, ir para calculadora" className={classes.brand} to="/">
-        <span aria-hidden="true" className={classes.brandMark}>a</span>
-        <span>Ábaco</span>
+      <NavLink aria-label="Sezzle, ir para calculadora" className={classes.brand} to="/">
+        <span aria-hidden="true" className={classes.brandMark}>S</span>
+        <span>Sezzle</span>
       </NavLink>
       <nav aria-label="Navegação principal" className={classes.navigation}>
         <NavLink className={({ isActive }) => [classes.navLink, isActive ? classes.active : ''].join(' ')} end to="/">

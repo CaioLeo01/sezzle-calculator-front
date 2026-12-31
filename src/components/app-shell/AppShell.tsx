@@ -7,7 +7,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className={classes.shell}>
       <AppHeader />
       <main className={classes.main}>{children}</main>
-      <footer className={classes.footer}>Cálculos processados pela API Ábaco</footer>
+      <footer className={classes.footer}>Cálculos processados pela API Sezzle</footer>
     </div>
   );
 }

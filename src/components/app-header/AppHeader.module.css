@@ -4,7 +4,7 @@
   justify-content: space-between;
   margin: 0 auto;
   max-width: 1240px;
-  padding: 24px 32px;
+  padding: 12px 32px;
 }
 
 .brand {
@@ -73,14 +73,24 @@
 
 @media (max-width: 520px) {
   .header {
-    padding: 18px 16px;
+    padding: 10px 12px;
   }
 
-  .brand > span:last-child {
-    display: none;
+  .brand {
+    font-size: 1rem;
+    gap: 6px;
+  }
+
+  .brandMark {
+    border-radius: 10px;
+    font-size: 1.15rem;
+    height: 30px;
+    width: 30px;
   }
 
   .navLink {
-    padding: 0 11px;
+    font-size: 0.72rem;
+    gap: 5px;
+    padding: 0 8px;
   }
 }
