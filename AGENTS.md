@@ -6,6 +6,7 @@
 - Apenas o PRP aprovado fica em `.codex/PRPs/plans/`. Guias, decisões e documentação ficam em `docs/`.
 - Mantenha `README.md` como índice curto e atualize os documentos de `docs/` quando o contrato ou a estrutura mudar.
 - O backend em Go é a única fonte de cálculo. Não implemente operações aritméticas no navegador.
+- `/health/live` e `/health/ready` são endpoints operacionais para monitoramento externo. O frontend não deve chamá-los nem mostrar estado de API derivado deles.
 
 ## Arquitetura
 
