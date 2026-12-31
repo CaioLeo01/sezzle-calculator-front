@@ -5,6 +5,7 @@
 html {
   background: var(--color-background);
   min-width: 320px;
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
 }
 
