@@ -7,7 +7,7 @@ export function AppHeader() {
 
   return (
     <header className={classes.header}>
-      <NavLink aria-label="Sezzle, ir para calculadora" className={classes.brand} to="/">
+      <NavLink className={classes.brand} to="/">
         <span aria-hidden="true" className={classes.brandMark}>S</span>
         <span>Sezzle</span>
       </NavLink>

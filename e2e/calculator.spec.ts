@@ -182,8 +182,8 @@ test('brand is Sezzle and the full calculator fits standard desktop and mobile h
   });
 
   await page.goto('/');
-  await expect(page.getByRole('link', { name: 'Sezzle, ir para calculadora' })).toBeVisible();
-  const calculatorBrandX = await page.getByRole('link', { name: 'Sezzle, ir para calculadora' }).evaluate((brand) => brand.getBoundingClientRect().left);
+  await expect(page.getByRole('link', { name: 'Sezzle' })).toBeVisible();
+  const calculatorBrandX = await page.getByRole('link', { name: 'Sezzle' }).evaluate((brand) => brand.getBoundingClientRect().left);
 
   const headerLayout = await page.getByRole('banner').evaluate((header) => {
     const brand = header.querySelector('a');
