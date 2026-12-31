@@ -1,0 +1,28 @@
+.shell {
+  min-height: 100vh;
+}
+
+.main {
+  margin: 0 auto;
+  max-width: 1240px;
+  padding: 20px 32px 48px;
+}
+
+.footer {
+  color: var(--color-on-surface-variant);
+  font-size: 0.75rem;
+  margin: 0 auto;
+  max-width: 1240px;
+  padding: 0 32px 28px;
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .main {
+    padding: 12px 16px 32px;
+  }
+
+  .footer {
+    padding-inline: 16px;
+  }
+}

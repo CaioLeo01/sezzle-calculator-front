@@ -1,0 +1,313 @@
+.page {
+  margin: 0 auto;
+  max-width: 1050px;
+}
+
+.intro {
+  align-items: end;
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0 28px;
+}
+
+.eyebrow {
+  color: var(--color-primary);
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+}
+
+.apiStatus {
+  align-items: center;
+  color: var(--color-on-surface-variant);
+  display: inline-flex;
+  font-size: 0.75rem;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+
+.statusDot {
+  border-radius: var(--radius-pill);
+  height: 8px;
+  width: 8px;
+}
+
+.online {
+  background: var(--color-tertiary);
+}
+
+.offline {
+  background: var(--color-error);
+}
+
+.contentGrid {
+  align-items: start;
+  display: grid;
+  gap: 22px;
+  grid-template-columns: minmax(0, 1fr) 275px;
+}
+
+.calculatorCard {
+  min-width: 0;
+  padding: 24px;
+}
+
+.displayHeader,
+.recentHeader,
+.recentTitle,
+.modeRow,
+.modeLabel {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.displayHeader {
+  margin-bottom: 10px;
+}
+
+.display {
+  background: var(--color-surface-lowest);
+  border: 1px solid var(--color-outline-variant-soft);
+  border-radius: var(--radius-lg);
+  min-height: 150px;
+  padding: 18px 22px;
+  text-align: right;
+}
+
+.expression {
+  color: var(--color-on-surface-variant);
+  min-height: 26px;
+  overflow-wrap: anywhere;
+}
+
+.result {
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+
+.successMessage,
+.errorMessage {
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+  margin: 12px 0 0;
+  padding: 9px 12px;
+}
+
+.successMessage {
+  background: color-mix(in srgb, var(--color-tertiary) 12%, var(--color-surface-lowest));
+  color: var(--color-tertiary);
+}
+
+.errorMessage {
+  background: var(--color-error-container);
+  color: var(--color-error-ink);
+}
+
+.modeRow {
+  align-items: end;
+  gap: 16px;
+  margin: 22px 0 14px;
+}
+
+.modeRow > div > p + p {
+  margin-top: 4px;
+}
+
+.modeLabel {
+  color: var(--color-on-surface-variant);
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  gap: 9px;
+}
+
+.operationRow,
+.advancedRow {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 12px;
+}
+
+.operationRow button,
+.advancedRow button {
+  min-width: 0;
+}
+
+.selectedOperator {
+  box-shadow: inset 0 0 0 2px var(--color-primary-focus);
+}
+
+.advancedRow {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.keypad {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.equals {
+  grid-column: span 3;
+  min-height: 54px;
+}
+
+.recentPanel {
+  background: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant-soft);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+}
+
+.recentHeader {
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.recentTitle {
+  color: var(--color-primary);
+  gap: 8px;
+}
+
+.viewAll {
+  align-items: center;
+  color: var(--color-secondary);
+  display: inline-flex;
+  font-size: 0.75rem;
+  font-weight: 600;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.viewAll:focus-visible,
+.recentItem:focus-visible {
+  border-radius: var(--radius-sm);
+  outline: 3px solid var(--color-primary-focus);
+  outline-offset: 2px;
+}
+
+.muted {
+  color: var(--color-on-surface-variant);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.recentList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.recentList li + li {
+  border-top: 1px solid var(--color-outline-variant-soft);
+}
+
+.recentItem {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 13px 0;
+}
+
+.recentItem > span:first-child {
+  min-width: 0;
+}
+
+.recentExpression,
+.recentOperation {
+  display: block;
+}
+
+.recentExpression,
+.recentResult {
+  color: var(--color-on-surface);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.recentResult {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-align: right;
+}
+
+.recentOperation {
+  color: var(--color-on-surface-variant);
+  font-size: 0.7rem;
+  margin-top: 5px;
+}
+
+.keyboardHint {
+  border-top: 1px solid var(--color-outline-variant-soft);
+  margin-top: 14px;
+  padding-top: 14px;
+}
+
+.keyboardHint p {
+  color: var(--color-on-surface-variant);
+  font-size: 0.73rem;
+  line-height: 2;
+  margin: 8px 0 0;
+}
+
+.keyboardHint kbd {
+  background: var(--color-surface-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 5px;
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  margin-right: 3px;
+  padding: 2px 5px;
+}
+
+@media (max-width: 850px) {
+  .contentGrid {
+    grid-template-columns: minmax(0, 1fr) 235px;
+  }
+}
+
+@media (max-width: 720px) {
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .recentPanel {
+    order: 2;
+  }
+}
+
+@media (max-width: 520px) {
+  .intro {
+    align-items: start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .calculatorCard {
+    padding: 16px;
+  }
+
+  .display {
+    min-height: 126px;
+    padding: 16px;
+  }
+
+  .modeRow {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .operationRow,
+  .advancedRow,
+  .keypad {
+    gap: 6px;
+  }
+
+  .keypad button {
+    min-height: 50px;
+    padding-inline: 9px;
+  }
+}
