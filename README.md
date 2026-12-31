@@ -8,6 +8,8 @@ Frontend React + TypeScript + Vite da calculadora Sezzle. Usa TanStack Query par
 2. Ajuste `VITE_API_BASE_URL` no `.env.develop` para a API local (por padrão, `http://localhost:7070`).
 3. Rode `npm install` e `npm run dev`.
 
+Para iniciar PostgreSQL, frontend e API em containers juntos, rode `docker compose up --build -d` na raiz de `sezzle-calculator-api`. Não é necessário configurar `.env.develop` para esse fluxo; veja [Docker](docs/docker.md).
+
 O arquivo `.env` versionado seleciona o profile e declara as chaves sem valores. `.env.<profile>` é local e contém os valores. Não há `.env.example`.
 
 ## Documentação
@@ -18,3 +20,4 @@ O arquivo `.env` versionado seleciona o profile e declara as chaves sem valores.
 - [Referências Stitch](docs/stitch-reference.md)
 - [Contrato consumido e estados da API](docs/api-contract.md)
 - [Testes e validação](docs/testing.md)
+- [Docker](docs/docker.md)
