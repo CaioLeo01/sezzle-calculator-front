@@ -14,6 +14,8 @@ test('header keeps the full navigation inside responsive viewports with right pa
   }));
 
   await page.goto('/');
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon.svg');
+  expect((await page.request.get('/favicon.svg')).status()).toBe(200);
   for (const width of [320, 335, 360, 390]) {
     await page.setViewportSize({ width, height: 740 });
     const layout = await page.evaluate(() => ({
