@@ -24,11 +24,11 @@ Manrope cuida de títulos, Instrument Sans de conteúdo e Red Hat Mono do visor.
 - `Card`: elevated, action e interactive.
 - `Toggle`: switch semântico com `aria-checked`.
 - `Typography`: display, headline, title, body, label e mono.
-- Navegação: segmented control com indicador deslizante entre Calculadora e Histórico; a transição respeita `prefers-reduced-motion`.
+- Navegação: segmented control com indicador deslizante de 300 ms entre Calculadora e Histórico; a transição respeita `prefers-reduced-motion`.
 - Calculadora: visor e expressão no topo, teclado vertical de quatro colunas logo abaixo e painel dimensionado em proporção mais alta que larga.
 
 As telas importam os mesmos componentes e as mesmas variáveis CSS. CSS inline é proibido; o lint executa uma verificação dedicada de atributos/props `style` nos arquivos TSX.
 
 ## Estados visuais
 
-As transições seguem o Stitch: acionamento curto (~90 ms), alternância de painel (~220 ms) e respeito a `prefers-reduced-motion`. A implementação troca o modo padrão por operações avançadas compatíveis com a API, sem mostrar trigonometria ou funções que a API não oferece.
+As transições seguem o Stitch: acionamento curto (~90 ms), alternância de painel (~220 ms), indicador de navegação suave (300 ms) e respeito a `prefers-reduced-motion`. A implementação troca o modo padrão por operações avançadas compatíveis com a API, sem mostrar trigonometria ou funções que a API não oferece.

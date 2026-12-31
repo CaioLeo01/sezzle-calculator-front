@@ -14,6 +14,7 @@ O arquivo `.env` versionado seleciona o profile e declara as chaves sem valores.
 
 - [Arquitetura e fluxos](docs/architecture.md)
 - [Design System Sezzle](docs/design-system.md)
+- [Acessibilidade](docs/accessibility.md)
 - [Referências Stitch](docs/stitch-reference.md)
 - [Contrato consumido e estados da API](docs/api-contract.md)
 - [Testes e validação](docs/testing.md)
