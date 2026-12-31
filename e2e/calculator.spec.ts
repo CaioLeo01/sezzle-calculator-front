@@ -59,7 +59,7 @@ test('calculator fits a narrow viewport without horizontal or vertical scrolling
     scrollWidth: document.documentElement.scrollWidth,
     clientHeight: document.documentElement.clientHeight,
     scrollHeight: document.documentElement.scrollHeight,
-    keypadBottom: document.querySelector('[aria-label="Teclado numérico"]')?.getBoundingClientRect().bottom ?? Infinity,
+    keypadBottom: document.querySelector('[aria-label="Teclado da calculadora"]')?.getBoundingClientRect().bottom ?? Infinity,
   }));
   expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
   expect(dimensions.scrollHeight).toBeLessThanOrEqual(dimensions.clientHeight);
@@ -85,6 +85,29 @@ test('brand is Sezzle and the full calculator fits standard desktop and mobile h
 
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'Sezzle, ir para calculadora' })).toBeVisible();
+
+  const headerLayout = await page.getByRole('banner').evaluate((header) => {
+    const brand = header.querySelector('a');
+    const navigation = header.querySelector('nav');
+    const headerBounds = header.getBoundingClientRect();
+    const brandBounds = brand?.getBoundingClientRect();
+    const navigationBounds = navigation?.getBoundingClientRect();
+    return {
+      brandInset: brandBounds ? brandBounds.left - headerBounds.left : Infinity,
+      navigationInset: navigationBounds ? headerBounds.right - navigationBounds.right : Infinity,
+    };
+  });
+  expect(headerLayout.brandInset).toBeLessThan(60);
+  expect(headerLayout.navigationInset).toBeLessThan(60);
+
+  const indicator = page.getByTestId('navigation-indicator');
+  const calculatorIndicatorX = await indicator.evaluate((element) => element.getBoundingClientRect().x);
+  await page.getByRole('link', { name: 'Histórico' }).click();
+  await expect(page.getByRole('link', { name: 'Histórico' })).toHaveAttribute('aria-current', 'page');
+  await expect.poll(() => indicator.evaluate((element) => element.getBoundingClientRect().x)).toBeGreaterThan(calculatorIndicatorX + 50);
+  await page.getByRole('link', { name: 'Calculadora', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Calculadora', exact: true })).toHaveAttribute('aria-current', 'page');
+
   await page.getByRole('switch', { name: 'Mostrar operações avançadas' }).click();
   await page.getByRole('button', { name: '2', exact: true }).click();
   await page.getByRole('button', { name: 'Adição' }).click();
@@ -92,14 +115,20 @@ test('brand is Sezzle and the full calculator fits standard desktop and mobile h
   await page.getByRole('button', { name: 'Calcular' }).click();
   await expect(page.getByText('Salvo no histórico #1')).toBeVisible();
 
-  for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 }, { width: 390, height: 667 }]) {
+  for (const viewport of [{ width: 1366, height: 600 }, { width: 1280, height: 720 }, { width: 390, height: 844 }, { width: 390, height: 667 }]) {
     await page.setViewportSize(viewport);
     const dimensions = await page.evaluate(() => ({
       clientHeight: document.documentElement.clientHeight,
       scrollHeight: document.documentElement.scrollHeight,
-      keypadBottom: document.querySelector('[aria-label="Teclado numérico"]')?.getBoundingClientRect().bottom ?? Infinity,
+      keypadBottom: document.querySelector('[aria-label="Teclado da calculadora"]')?.getBoundingClientRect().bottom ?? Infinity,
+      displayBottom: document.querySelector('[aria-label="Visor da calculadora"]')?.parentElement?.getBoundingClientRect().bottom ?? Infinity,
+      keypadTop: document.querySelector('[aria-label="Teclado da calculadora"]')?.getBoundingClientRect().top ?? -Infinity,
+      calculatorWidth: document.querySelector('[class*="calculatorCard"]')?.getBoundingClientRect().width ?? Infinity,
+      calculatorHeight: document.querySelector('[class*="calculatorCard"]')?.getBoundingClientRect().height ?? -Infinity,
     }));
     expect(dimensions.scrollHeight, `page should fit at ${viewport.width}x${viewport.height}`).toBeLessThanOrEqual(dimensions.clientHeight);
     expect(dimensions.keypadBottom, `calculator should fit at ${viewport.width}x${viewport.height}`).toBeLessThanOrEqual(dimensions.clientHeight);
+    expect(dimensions.displayBottom, 'expression display should stay above the keypad').toBeLessThan(dimensions.keypadTop);
+    expect(dimensions.calculatorHeight, 'calculator should use a portrait proportion').toBeGreaterThan(dimensions.calculatorWidth);
   }
 });
