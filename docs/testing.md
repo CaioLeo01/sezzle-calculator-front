@@ -6,7 +6,7 @@ Vitest e Testing Library cobrem o contrato dos services (todos os endpoints, bod
 
 ## E2E e acessibilidade
 
-Playwright cobre o fluxo cálculo → resposta simulada da API → histórico atualizado, acessibilidade automática com axe-core na calculadora e no histórico (temas claro e escuro), transições do menu e suporte à preferência por movimento reduzido. A API é simulada por rota interceptada, mantendo os testes reproduzíveis sem uma base de dados. Consulte [Acessibilidade](accessibility.md) para o escopo e as limitações dessa verificação.
+Playwright cobre o fluxo cálculo → resposta simulada da API → histórico atualizado, acessibilidade automática com axe-core na calculadora e no histórico (temas claro e escuro), transições do menu, suporte à preferência por movimento reduzido e alinhamento do cabeçalho quando uma rota tem rolagem vertical. A API é simulada por rota interceptada, mantendo os testes reproduzíveis sem uma base de dados. Consulte [Acessibilidade](accessibility.md) para o escopo e as limitações dessa verificação.
 
 ## Comandos
 

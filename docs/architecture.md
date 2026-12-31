@@ -5,8 +5,9 @@
 - `src/services/`: serializa requests, valida resposta HTTP, expõe erros seguros e encaminha `AbortSignal`.
 - `src/queries/`: define query keys, queries e mutation TanStack Query; uma mutation bem-sucedida invalida todas as páginas do histórico.
 - `src/features/`: compõe as telas Calculadora e Histórico, mantendo estado transitório de formulário perto da tela.
+- `src/components/app-shell/`: mantém a moldura comum das rotas. `AppShell` monta um único `AppHeader` acima da tela ativa, sem duplicar o cabeçalho na Calculadora e no Histórico.
 - `src/components/`: peças reutilizáveis do DS Sezzle, com variantes de botão, card, toggle e tipografia.
-- `src/styles/`: tokens semânticos e regras globais. Os módulos de cada componente e feature guardam seus estilos.
+- `src/styles/`: tokens semânticos e regras globais. Os módulos de cada componente e feature guardam seus estilos; o gutter estável da barra vertical preserva o alinhamento do cabeçalho entre rotas com alturas diferentes.
 
 ## Fluxo de cálculo
 
