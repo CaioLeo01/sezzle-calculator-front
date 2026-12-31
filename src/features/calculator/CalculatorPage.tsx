@@ -4,7 +4,7 @@ import { Button } from '../../components/button/Button';
 import { Card } from '../../components/card/Card';
 import { Toggle } from '../../components/toggle/Toggle';
 import { Typography } from '../../components/typography/Typography';
-import { useCalculateMutation, useHealthQuery } from '../../queries/calculation.queries';
+import { useCalculateMutation } from '../../queries/calculation.queries';
 import { formatExpression, formatNumber, operationLabels, operationSymbols } from '../../types/calculation';
 import type { Operation } from '../../types/calculation';
 import classes from './CalculatorPage.module.css';
@@ -46,7 +46,6 @@ export function CalculatorPage() {
   const [formError, setFormError] = useState<string | null>(null);
   const [resultLabel, setResultLabel] = useState<string | null>(null);
   const mutation = useCalculateMutation();
-  const apiHealth = useHealthQuery('ready');
   const result = mutation.data;
 
   const clear = useCallback(() => {
@@ -205,10 +204,6 @@ export function CalculatorPage() {
         <div>
           <Typography as="p" className={classes.eyebrow} variant="label">CALCULADORA DE PRECISÃO</Typography>
           <Typography as="h1" variant="headline">Uma conta de cada vez.</Typography>
-        </div>
-        <div aria-live="polite" className={classes.apiStatus}>
-          <span aria-hidden="true" className={[classes.statusDot, apiHealth.isSuccess ? classes.online : classes.offline].join(' ')} />
-          {apiHealth.isSuccess ? 'API pronta' : 'API indisponível'}
         </div>
       </section>
 

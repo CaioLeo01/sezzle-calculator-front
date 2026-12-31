@@ -117,13 +117,6 @@ export function createApiService(baseUrl: string, fetcher: typeof fetch = fetch,
       if (!isCalculationRecord(payload)) return invalidResponse();
       return payload;
     },
-    async health(kind: 'live' | 'ready', signal?: AbortSignal): Promise<{ status: string }> {
-      const payload = await request<unknown>(`/health/${kind}`, { method: 'GET', signal });
-      if (typeof payload !== 'object' || payload === null || typeof (payload as { status?: unknown }).status !== 'string') {
-        return invalidResponse();
-      }
-      return payload as { status: string };
-    },
   };
 
   async function requestResult(path: string, init: RequestInit): Promise<CalculationRecord> {

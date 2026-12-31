@@ -8,7 +8,6 @@ export const queryKeys = {
   history: (options: Pick<HistoryOptions, 'limit' | 'offset'> = {}) =>
     ['calculations', 'history', { limit: options.limit ?? 20, offset: options.offset ?? 0 }] as const,
   byId: (id: number) => ['calculations', 'detail', id] as const,
-  health: (kind: 'live' | 'ready') => ['health', kind] as const,
 };
 
 export function useHistoryQuery(options: Pick<HistoryOptions, 'limit' | 'offset'>) {
@@ -36,13 +35,5 @@ export function useCalculateMutation() {
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: queryKeys.allHistory });
     },
-  });
-}
-
-export function useHealthQuery(kind: 'live' | 'ready') {
-  return useQuery({
-    queryKey: queryKeys.health(kind),
-    queryFn: ({ signal }) => apiService.health(kind, signal),
-    staleTime: 30_000,
   });
 }
