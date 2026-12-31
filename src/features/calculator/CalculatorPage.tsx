@@ -252,7 +252,7 @@ export function CalculatorPage() {
           )}
 
           <div aria-label="Teclado da calculadora" className={classes.keypad} role="group">
-            <Button aria-label="Limpar entrada" onClick={clear} variant="danger">AC</Button>
+            <Button aria-label="AC, limpar entrada" onClick={clear} variant="danger">AC</Button>
             <Button aria-label="Alternar sinal" onClick={toggleSign} variant="key">±</Button>
             <Button aria-label="Apagar último dígito" onClick={backspace} variant="key"><Delete aria-hidden="true" size={19} /></Button>
             {renderOperation('divide')}

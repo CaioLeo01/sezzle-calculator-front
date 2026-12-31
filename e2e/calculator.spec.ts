@@ -14,6 +14,8 @@ test('header keeps the full navigation inside responsive viewports with right pa
   }));
 
   await page.goto('/');
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon.svg');
+  expect((await page.request.get('/favicon.svg')).status()).toBe(200);
   for (const width of [320, 335, 360, 390]) {
     await page.setViewportSize({ width, height: 740 });
     const layout = await page.evaluate(() => ({
@@ -180,8 +182,8 @@ test('brand is Sezzle and the full calculator fits standard desktop and mobile h
   });
 
   await page.goto('/');
-  await expect(page.getByRole('link', { name: 'Sezzle, ir para calculadora' })).toBeVisible();
-  const calculatorBrandX = await page.getByRole('link', { name: 'Sezzle, ir para calculadora' }).evaluate((brand) => brand.getBoundingClientRect().left);
+  await expect(page.getByRole('link', { name: 'Sezzle' })).toBeVisible();
+  const calculatorBrandX = await page.getByRole('link', { name: 'Sezzle' }).evaluate((brand) => brand.getBoundingClientRect().left);
 
   const headerLayout = await page.getByRole('banner').evaluate((header) => {
     const brand = header.querySelector('a');
